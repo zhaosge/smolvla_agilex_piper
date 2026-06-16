@@ -166,6 +166,17 @@ wandb/
 data/
 outputs/
 
+# Project-specific large local artifacts
+SMOLVLA.tar.xz
+lerobot_piper3/
+examples/piper_smolvla/sem_deploy/checkpoints/
+examples/piper_smolvla/smolvla_deploy/checkpoints/
+examples/piper_smolvla/**/pretrained_model/
+examples/piper_smolvla/**/*.pt
+examples/piper_smolvla/**/*.pth
+examples/piper_smolvla/**/*.ckpt
+examples/piper_smolvla/**/*.safetensors
+
 # Translations
 *.mo
 *.pot
@@ -176,3 +187,7 @@ outputs/
 *.urdf
 *.xml
 *.part
+
+# Keep sem_deploy robot assets tracked in this repo
+!examples/piper_smolvla/sem_deploy/assets/
+!examples/piper_smolvla/sem_deploy/assets/**

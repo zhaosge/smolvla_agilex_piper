@@ -36,6 +36,16 @@ else:
     SmolVLMForConditionalGeneration = None
 
 
+def _from_pretrained_with_local_fallback(factory, model_id: str, **kwargs):
+    try:
+        return factory.from_pretrained(model_id, **kwargs)
+    except (OSError, ValueError) as exc:
+        if kwargs.get("local_files_only"):
+            raise
+        print(f"Falling back to local cache for {model_id}: {exc}")
+        return factory.from_pretrained(model_id, local_files_only=True, **kwargs)
+
+
 def apply_rope(x, positions, max_wavelength=10_000):
     """
     Applies RoPE positions [B, L] to x [B, L, H, D].
@@ -87,16 +97,17 @@ class SmolVLMWithExpertModel(nn.Module):
         require_package("transformers", extra="smolvla")
         if load_vlm_weights:
             print(f"Loading  {model_id} weights ...")
-            self.vlm = AutoModelForImageTextToText.from_pretrained(
+            self.vlm = _from_pretrained_with_local_fallback(
+                AutoModelForImageTextToText,
                 model_id,
                 torch_dtype="bfloat16",
                 low_cpu_mem_usage=True,
             )
             config = self.vlm.config
         else:
-            config = AutoConfig.from_pretrained(model_id)
+            config = _from_pretrained_with_local_fallback(AutoConfig, model_id)
             self.vlm = SmolVLMForConditionalGeneration(config=config)
-        self.processor = AutoProcessor.from_pretrained(model_id)
+        self.processor = _from_pretrained_with_local_fallback(AutoProcessor, model_id)
         if num_vlm_layers > 0:
             print(f"Reducing the number of VLM layers to {num_vlm_layers} ...")
             self.get_vlm_model().text_model.layers = self.get_vlm_model().text_model.layers[:num_vlm_layers]

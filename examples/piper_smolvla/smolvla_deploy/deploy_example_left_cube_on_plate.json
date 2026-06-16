@@ -1,0 +1,40 @@
+{
+    "observation": [
+        "left_rgb",
+        "middle_rgb",
+        "left_arm",
+        "right_arm"
+    ],
+    "left_arm_control_topic": "/joint_ctrl_cmd_left",
+    "right_arm_control_topic": "/joint_ctrl_cmd_right",
+    "left_arm_state_topic": "/joint_states_left",
+    "right_arm_state_topic": "/joint_states_right",
+    "left_rgb_topic": "/dualpiper/left_camera/color/image_raw",
+    "left_depth_topic": "/dualpiper/left_camera/aligned_depth_to_color/image_raw",
+    "middle_rgb_topic": "/dualpiper/middle_camera/color/image_raw",
+    "middle_depth_topic": "/dualpiper/middle_camera/aligned_depth_to_color/image_raw",
+    "right_rgb_topic": "/dualpiper/right_camera/color/image_raw",
+    "right_depth_topic": "/dualpiper/right_camera/aligned_depth_to_color/image_raw",
+    "left_camera_intrinsic_topic": "/dualpiper/left_camera/color/camera_info",
+    "middle_camera_intrinsic_topic": "/dualpiper/middle_camera/color/camera_info",
+    "right_camera_intrinsic_topic": "/dualpiper/right_camera/color/camera_info",
+    "left_end_pose_topic": "/end_pose_stamped_left",
+    "right_end_pose_topic": "/end_pose_stamped_right",
+    "instruction": "put the cube on the plate",
+    "server_url": "http://127.0.0.1:2000/SEMInference",
+    "control_frequency": 10,
+    "sync_queue_size": 5,
+    "sync_slop": 0.1,
+    "left_cam2ee": {
+        "position": [-10.0, 100.0, 100.0],
+        "orientation": [-0.12589869477887217, 0.13240855639298613, -0.6869674909715825, 0.7033442679052062]
+    },
+    "right_cam2ee": {
+        "position": [-0.07362285976682202, -0.0019029097135139967, 0.041455229535302014],
+        "orientation": [-0.11842773604827593, 0.12717385018821853, -0.692389049728696, 0.7002850041080259]
+    },
+    "middle_cam2world": {
+        "position": [0.005734241999819582, -0.266419729214014, 0.3511136639076183],
+        "orientation": [0.647078728433469, -0.5997055713090539, 0.3085344782108856, -0.35559643235688176]
+    }
+}

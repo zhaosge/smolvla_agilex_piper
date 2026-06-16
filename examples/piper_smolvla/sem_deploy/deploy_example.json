@@ -1,0 +1,47 @@
+{
+    "observation": [
+        "left_rgb",
+        "left_depth",
+        "middle_rgb",
+        "middle_depth",
+        "right_rgb",
+        "right_depth",
+        "left_arm",
+        "right_arm",
+        "left_camera_intrinsic",
+        "middle_camera_intrinsic",
+        "right_camera_intrinsic",
+        "left_ee_pose",
+        "right_ee_pose"
+    ],
+    "left_arm_control_topic": "/joint_ctrl_cmd_left",
+    "right_arm_control_topic": "/joint_ctrl_cmd_right",
+    "left_arm_state_topic": "/joint_states_left",
+    "right_arm_state_topic": "/joint_states_right",
+    "left_rgb_topic": "/dualpiper/left_camera/color/image_raw",
+    "left_depth_topic": "/dualpiper/left_camera/aligned_depth_to_color/image_raw",
+    "middle_rgb_topic": "/dualpiper/middle_camera/color/image_raw",
+    "middle_depth_topic": "/dualpiper/middle_camera/aligned_depth_to_color/image_raw",
+    "right_rgb_topic": "/dualpiper/right_camera/color/image_raw",
+    "right_depth_topic": "/dualpiper/right_camera/aligned_depth_to_color/image_raw",
+    "left_camera_intrinsic_topic": "/dualpiper/left_camera/color/camera_info",
+    "middle_camera_intrinsic_topic": "/dualpiper/middle_camera/color/camera_info",
+    "right_camera_intrinsic_topic": "/dualpiper/right_camera/color/camera_info",
+    "left_end_pose_topic": "/end_pose_stamped_left",
+    "right_end_pose_topic": "/end_pose_stamped_right",
+    "instruction": "Place the blocks into the slot with the matching shape.",
+    "server_url": "http://localhost:2000/SEMInference",
+    "control_frequency": 25,
+    "left_cam2ee": {
+        "position": [-0.07354390146283836, 0.007804615886680326, 0.038433103882865485],
+        "orientation": [0.12827667735969864, -0.14997843923484816, 0.7053150782153692, -0.6808687114652002]
+    },
+    "right_cam2ee": {
+        "position": [-0.07249626512541643, 0.006136740643933003, 0.038600128562769884],
+        "orientation": [0.1256876224765708, -0.1305963178064823, 0.6996428946145881, -0.6911201366961431]
+    },
+    "middle_cam2world": {
+        "position": [-0.004952661140681651, -0.25816692880684156, 0.5124376131835251],
+        "orientation": [0.6511673965083838, -0.6455620264926346, 0.30154504254448844, -0.2613451338595361]
+    }
+}

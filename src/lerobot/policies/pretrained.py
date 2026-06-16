@@ -112,9 +112,8 @@ class PreTrainedPolicy(nn.Module, HubMixin, abc.ABC):
             policy = cls._load_as_safetensor(instance, model_file, config.device, strict)
         else:
             try:
-                model_file = hf_hub_download(
+                model_file = cls._download_model_file(
                     repo_id=model_id,
-                    filename=SAFETENSORS_SINGLE_FILE,
                     revision=revision,
                     cache_dir=cache_dir,
                     force_download=force_download,
@@ -132,6 +131,38 @@ class PreTrainedPolicy(nn.Module, HubMixin, abc.ABC):
         policy.to(config.device)
         policy.eval()
         return policy
+
+    @staticmethod
+    def _download_model_file(
+        *,
+        repo_id: str,
+        revision: str | None,
+        cache_dir: str | Path | None,
+        force_download: bool,
+        proxies: dict | None,
+        resume_download: bool | None,
+        token: str | bool | None,
+        local_files_only: bool,
+    ) -> str:
+        kwargs = dict(
+            repo_id=repo_id,
+            filename=SAFETENSORS_SINGLE_FILE,
+            revision=revision,
+            cache_dir=cache_dir,
+            force_download=force_download,
+            proxies=proxies,
+            resume_download=resume_download,
+            token=token,
+            local_files_only=local_files_only,
+        )
+        try:
+            return hf_hub_download(**kwargs)
+        except (HfHubHTTPError, OSError, RuntimeError, ValueError) as exc:
+            if local_files_only:
+                raise
+            logging.warning("Falling back to local cache for %s: %s", repo_id, exc)
+            kwargs["local_files_only"] = True
+            return hf_hub_download(**kwargs)
 
     @classmethod
     def _load_as_safetensor(cls, model: T, model_file: str, map_location: str, strict: bool) -> T:

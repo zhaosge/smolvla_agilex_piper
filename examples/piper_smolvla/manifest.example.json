@@ -1,0 +1,13 @@
+{
+  "repo_id": "local/piper_plate_stack_export",
+  "robot_type": "piper_dual_arm",
+  "fps": 10,
+  "episodes": [
+    {
+      "episode_id": "episode_0000",
+      "task": "stack three plates",
+      "success": true,
+      "frames_file": "episodes/episode_0000/frames.jsonl"
+    }
+  ]
+}
